@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名刺台帳｜名刺をもらって、終わりにしない名刺管理アプリ</title>
+<meta name="description" content="名刺を撮るだけで読み取り、会った日と場所、お礼を送る予定まで残せる iPhone アプリ。名刺の中身はサーバーへ送らず、スマホの中に暗号化して保存します。50枚まで無料。">
+<meta name="apple-itunes-app" content="app-id=6827000805">
+<meta name="theme-color" content="#17202B">
+<link rel="canonical" href="https://nagasora.github.io/card-ledger/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="名刺台帳｜名刺をもらって、終わりにしない">
+<meta property="og:description" content="交流会の帰りの電車で名刺を撮り、お礼を送る予定まで残す。名刺の中身はスマホの外に出しません。">
+<meta property="og:url" content="https://nagasora.github.io/card-ledger/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="night.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "名刺台帳",
+  "operatingSystem": "iOS, iPadOS",
+  "applicationCategory": "BusinessApplication",
+  "url": "https://nagasora.github.io/card-ledger/",
+  "downloadUrl": "https://apps.apple.com/jp/app/id6827000805",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "author": { "@type": "Person", "name": "Sora Nagamatsu" }
+}
+</script>
+<style>
+  /* 最初の画面: 左に言葉、右に車内で光るスマホ */
+  .hero { padding: 64px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; align-items: center; }
+  .hero-text { max-width: 520px; }
+  .hero .h-hero { margin-bottom: 24px; }
+  .hero .lead { margin-bottom: 32px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .phone { position: relative; justify-self: end; width: 100%; max-width: 360px; }
+  .phone img { border-radius: 9.4% / 4.35%; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35); }
+
+  /* 見せ場: ある夜の時刻の流れ */
+  .timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+  .timeline li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--rule); }
+  .timeline li:last-child { border-bottom: 1px solid var(--rule); }
+  .timeline .time { font-size: 20px; line-height: 1.6; }
+  .timeline h3 { font-size: 16px; line-height: 1.6; margin-bottom: 4px; }
+  .timeline p { color: var(--text-2); font-size: 14px; }
+  .timeline .done h3::after { content: "済"; display: inline-block; margin-left: 12px; padding: 0 8px; border: 1px solid var(--lamp); border-radius: var(--radius-inner); color: var(--lamp); font-size: 12px; line-height: 20px; vertical-align: 2px; }
+
+  /* 名刺台帳がすること: 大きい1つ＋小さい2つ */
+  .does { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+  .does article { background: var(--step1); border-radius: var(--radius); padding: 32px; }
+  .does .main { grid-row: span 2; display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: start; }
+  .does h3 { font-size: 20px; line-height: 1.6; margin-bottom: 12px; }
+  .does .sub h3 { font-size: 16px; }
+  .does p { color: var(--text-2); font-size: 14px; }
+  .does p + p { margin-top: 12px; }
+  .does .main img { border-radius: 9.4% / 4.35%; }
+
+  /* お礼メール作成への入口 */
+  .tool-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; background: var(--step2); border-radius: var(--radius); padding: 40px; }
+  .tool-cta .h-sec { margin-bottom: 8px; }
+
+  /* よくある質問 */
+  .faq { max-width: 760px; }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; list-style: none; padding: 20px 32px 20px 0; position: relative; font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; position: absolute; right: 8px; top: 30px; width: 8px; height: 8px; border-right: 1.5px solid var(--text-3); border-bottom: 1.5px solid var(--text-3); transform: rotate(45deg); transition: transform 160ms var(--ease); }
+  .faq details[open] summary::after { transform: rotate(225deg); top: 34px; }
+  .faq details p { color: var(--text-2); padding: 0 0 24px; font-size: 14px; }
+
+  .closing { text-align: left; }
+  .closing .h-sec { margin-bottom: 8px; }
+  .closing .lead { margin-bottom: 24px; }
+
+  @media (max-width: 899px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .phone { justify-self: start; max-width: 300px; }
+    .does { grid-template-columns: 1fr; }
+    .does .main { grid-row: auto; grid-template-columns: 1fr; }
+    .does .main img { max-width: 200px; }
+    .tool-cta { grid-template-columns: 1fr; padding: 32px 24px; }
+  }
+  @media (max-width: 767px) {
+    .hero { padding: 40px 0 64px; }
+    .timeline li { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
+    .timeline .time { font-size: 16px; }
+    .does article { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">名刺台帳</a>
+    <nav class="head-links" aria-label="サイト内">
+      <a class="hide-sm" href="thank-you-mail.html">お礼メールを作る</a>
+      <a class="hide-sm" href="#faq">よくある質問</a>
+      <a class="btn btn-primary btn-small" href="https://apps.apple.com/jp/app/id6827000805">App Store で入手</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="h-hero">名刺をもらって、<br>終わりにしない</h1>
+        <p class="lead">交流会の帰りの電車で名刺を撮ると、氏名・会社・連絡先を読み取ります。会った日と場所、お礼を送る予定までその場で残せるので、次の連絡を忘れません。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6827000805">App Store で入手</a>
+          <a class="btn btn-quiet" href="thank-you-mail.html">お礼メールを作る</a>
+        </div>
+        <p class="note">iPhone・iPad 用。50枚まで無料で使えます。</p>
+      </div>
+      <div class="phone">
+        <img src="img/04-appointments.webp" width="640" height="1376" alt="名刺台帳の予定の画面。「見積もりのお礼を送る」など、名刺に結びついた予定が並んでいる">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="night">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h-sec" id="night">ある交流会の夜</h2>
+        <p class="lead">名刺は、もらったその日に片づけると楽です。名刺台帳を使うと、帰りの電車の中で次のように済みます。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="time">19:00</span>
+          <div><h3>交流会で名刺を受け取る</h3><p>話した内容は、まだ頭の中にあります。</p></div>
+        </li>
+        <li>
+          <span class="time">20:45</span>
+          <div><h3>帰りの電車で名刺を撮る</h3><p>氏名・会社・部署・役職・メール・電話を読み取ります。読み取りはスマホの中で行うので、電波の届かない地下でも使えます。自信のない項目には「確認が必要」と出ます。</p></div>
+        </li>
+        <li>
+          <span class="time">20:50</span>
+          <div><h3>会った場所と、話したことを残す</h3><p>あとから「先月 展示会」のように、時期と場所で探せます。</p></div>
+        </li>
+        <li>
+          <span class="time">21:10</span>
+          <div><h3>「お礼を送る」予定を入れる</h3><p>名刺に予定を結びつけておくと、決めた時刻に通知が届きます。</p></div>
+        </li>
+        <li class="done">
+          <span class="time">翌 9:00</span>
+          <div><h3>通知を見て、お礼を送る</h3><p>送ったら予定を完了にします。次の約束も同じ名刺に足していけます。</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="does">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h-sec" id="does">名刺台帳がすること</h2>
+      </div>
+      <div class="does">
+        <article class="main">
+          <div>
+            <h3>人と、会ったときのことを一緒に残す</h3>
+            <p>名刺ごとに、会った日・場所・メモを残せます。転職や異動で同じ人の名刺が増えても、まとめて見られます。</p>
+            <p>「最後に会った日」の順や会社ごとに並べ替えられるので、しばらく連絡していない人にも気づけます。</p>
+          </div>
+          <img src="img/01-list.webp" width="640" height="1376" loading="lazy" alt="名刺台帳の一覧の画面。名刺ごとに会社名と「10月3日に出会った」のような会った日が並んでいる">
+        </article>
+        <article class="sub">
+          <h3>名刺の中身はスマホの外に出さない</h3>
+          <p>名刺・写真・メモは、このスマホの中に暗号化して保存します。アカウントの登録もいりません。機種を変えるときは、合言葉をかけたバックアップで移せます。</p>
+        </article>
+        <article class="sub">
+          <h3>自分の名刺は QR コードで渡す</h3>
+          <p>相手に渡す項目は自分で選べます。相手の QR コードを読み取って登録することもできます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="tool">
+    <div class="wrap">
+      <div class="tool-cta">
+        <div>
+          <h2 class="h-sec" id="tool">お礼メールの文面に迷ったら</h2>
+          <p class="lead">相手の名前と会った場所を入れると、交流会のお礼メールの文面ができます。アプリが無くても使えます。入力した内容はどこにも送りません。</p>
+        </div>
+        <a class="btn btn-quiet" href="thank-you-mail.html">お礼メールを作る</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h-sec" id="faq-h">よくある質問</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>無料でどこまで使えますか</summary>
+          <p>名刺50枚までは無料で使えます。無料の間は、一覧の下に小さな広告が1つ出ます。有料プラン（月額・年額）にすると、枚数の制限がなくなり、広告も出なくなります。</p>
+        </details>
+        <details>
+          <summary>名刺のデータはどこに保存されますか</summary>
+          <p>お使いのスマホの中だけです。名刺の内容をサーバーへ送ることはありません。そのため、ほかの端末との自動の同期はありません。iPhone と iPad の間で移すときは、バックアップを使います。</p>
+        </details>
+        <details>
+          <summary>機種を変えたらどうなりますか</summary>
+          <p>前のスマホで「設定 › バックアップ」から、合言葉をかけたバックアップを保存し、iCloud Drive などに置きます。新しいスマホで「バックアップから戻す」を選び、同じ合言葉を入れると元に戻ります。</p>
+        </details>
+        <details>
+          <summary>ほかのアプリに書き出せますか</summary>
+          <p>表計算用のファイル（CSV）や連絡先のファイルに保存できます。連絡先アプリに追加することもできます。</p>
+        </details>
+        <details>
+          <summary>Android でも使えますか</summary>
+          <p>いまは iPhone と iPad だけです。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec closing" aria-labelledby="get">
+    <div class="wrap">
+      <h2 class="h-sec" id="get">次の交流会の前に入れておく</h2>
+      <p class="lead">50枚までは無料です。アカウントの登録はいりません。</p>
+      <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6827000805">App Store で入手</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="関連ページ">
+      <a href="thank-you-mail.html">お礼メール作成</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="/">開発者のページ</a>
+    </nav>
+    <p>運営: 個人開発者 Sora Nagamatsu</p>
+  </div>
+</footer>
+</body>
+</html>

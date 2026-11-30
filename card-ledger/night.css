@@ -1,0 +1,89 @@
+/* 名刺台帳 ウェブ: 方向性は名刺台帳リポジトリの docs/site/DESIGN.md（交流会の帰り道） */
+:root {
+  color-scheme: dark;
+  --night: #17202B;
+  --step1: #1D2734;
+  --step2: #243141;
+  --text: #F3EEE4;
+  --text-2: #B8BEC5;
+  --text-3: #8C949D;
+  --lamp: #E0A458;
+  --lamp-hover: #EBB774;
+  --rule: rgba(243, 238, 228, 0.10);
+  --rule-strong: rgba(243, 238, 228, 0.18);
+  --radius: 8px;
+  --radius-inner: 4px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 400 16px/1.8 "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+  font-feature-settings: "palt" 0;
+}
+a { color: var(--lamp); text-underline-offset: 3px; }
+a:hover { color: var(--lamp-hover); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; border-radius: var(--radius-inner); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-weight: 500; margin: 0; word-break: auto-phrase; text-wrap: balance; }
+p { margin: 0; }
+.time { font-variant-numeric: tabular-nums; color: var(--lamp); letter-spacing: 0.02em; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ヘッダー */
+.site-head { border-bottom: 1px solid var(--rule); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.brand { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 500; letter-spacing: 0.04em; }
+.brand:hover { color: var(--text); }
+.head-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+.head-links a { color: var(--text-2); text-decoration: none; }
+.head-links a:hover { color: var(--text); }
+
+/* ボタン */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 24px; border-radius: var(--radius);
+  font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--lamp); color: var(--night); }
+.btn-primary:hover { background: var(--lamp-hover); color: var(--night); }
+.btn-quiet { background: transparent; color: var(--text); border-color: var(--rule-strong); }
+.btn-quiet:hover { background: var(--step1); color: var(--text); }
+.btn-small { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.head-links .btn-small { color: var(--night); }
+
+/* 見出しの大きさ */
+.h-hero { font-size: 40px; line-height: 1.4; letter-spacing: 0.02em; }
+.h-sec { font-size: 20px; line-height: 1.6; }
+.lead { font-size: 16px; color: var(--text-2); }
+.note { font-size: 14px; color: var(--text-3); }
+
+/* セクション */
+.sec { padding: 96px 0; border-top: 1px solid var(--rule); }
+.sec-head { max-width: 640px; margin-bottom: 48px; }
+.sec-head .h-sec { margin-bottom: 12px; }
+
+/* フッター */
+.site-foot { border-top: 1px solid var(--rule); padding: 48px 0 64px; font-size: 14px; color: var(--text-3); }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+.site-foot a { color: var(--text-2); }
+
+@media (max-width: 767px) {
+  .wrap { padding: 0 16px; }
+  .h-hero { font-size: 28px; }
+  .sec { padding: 64px 0; }
+  .sec-head { margin-bottom: 32px; }
+  .head-links .hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
