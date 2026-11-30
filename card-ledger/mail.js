@@ -53,18 +53,24 @@
     var topic = bareTopic(input.topic);
     var next = NEXT[tone][input.next] || '';
     var myCompany = clean(input.myCompany);
-    var myName = clean(input.myName) || '（あなたの名前）';
-    var self = (myCompany ? myCompany + ' ' : '') + myName;
+    var typedName = clean(input.myName);
+    var myName = typedName || '（あなたの名前）';
+
+    // 件名は相手の受信箱に残るので、名前が空のときは目印を入れず、分かる分だけ添える
+    var signed = tone === 'formal'
+      ? [myCompany, typedName].filter(Boolean).join(' ')
+      : typedName;
+    var sign = signed ? '（' + signed + '）' : '';
 
     var subject;
     if (tone === 'formal') {
       subject = event
-        ? '【お礼】' + event + 'でのご挨拶（' + self + '）'
-        : '【お礼】ご挨拶の機会をいただきありがとうございました（' + self + '）';
+        ? '【お礼】' + event + 'でのご挨拶' + sign
+        : '【お礼】ご挨拶の機会をいただきありがとうございました' + sign;
     } else {
       subject = event
-        ? event + 'ではありがとうございました（' + myName + '）'
-        : '先日はありがとうございました（' + myName + '）';
+        ? event + 'ではありがとうございました' + sign
+        : '先日はありがとうございました' + sign;
     }
 
     var lines = [];
