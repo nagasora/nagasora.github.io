@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交流会のお礼メール作成｜例文と件名をその場で作る</title>
+<meta name="description" content="交流会・展示会・勉強会で名刺交換した相手へのお礼メールを、名前と会った場所を入れるだけで作れます。件名と本文をコピーしてすぐ送れます。入力した内容はどこにも送りません。例文つき。">
+<meta name="theme-color" content="#17202B">
+<link rel="canonical" href="https://nagasora.github.io/card-ledger/thank-you-mail.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="交流会のお礼メール作成">
+<meta property="og:description" content="名前と会った場所を入れるだけで、お礼メールの件名と本文ができます。入力した内容はどこにも送りません。">
+<meta property="og:url" content="https://nagasora.github.io/card-ledger/thank-you-mail.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="night.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "交流会のお礼メール作成",
+  "url": "https://nagasora.github.io/card-ledger/thank-you-mail.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ja",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "author": { "@type": "Person", "name": "Sora Nagamatsu" }
+}
+</script>
+<style>
+  .tool-head { padding: 64px 0 48px; }
+  .tool-head .h-hero { margin-bottom: 16px; }
+  .tool-head .lead { max-width: 640px; }
+
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding-bottom: 96px; }
+
+  /* 入力 */
+  form { display: grid; gap: 32px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 16px; }
+  legend { font-size: 14px; color: var(--text-3); padding: 0 0 12px; }
+  .field { display: grid; gap: 8px; }
+  .field label, .field .label { font-size: 14px; font-weight: 500; }
+  .field small { font-size: 12px; color: var(--text-3); }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  input[type="text"], select {
+    width: 100%; min-height: 48px; padding: 0 12px;
+    background: var(--step1); color: var(--text);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    font: inherit; font-size: 16px;
+    transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+  }
+  input[type="text"]::placeholder { color: var(--text-3); }
+  input[type="text"]:hover, select:hover { border-color: rgba(243, 238, 228, 0.28); }
+  input[type="text"]:focus, select:focus { outline: none; border-color: var(--lamp); background: var(--step2); }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; }
+
+  /* 二択・三択 */
+  .choice { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice label { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--rule-strong); border-radius: var(--radius); font-size: 14px; color: var(--text-2); transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease); }
+  .choice input:checked + span { border-color: var(--lamp); color: var(--text); background: var(--step2); }
+  .choice input:focus-visible + span { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--text-2); }
+  .check input { margin: 5px 0 0; accent-color: var(--lamp); width: 16px; height: 16px; }
+
+  /* できあがり */
+  .draft { position: sticky; top: 24px; background: var(--step1); border-radius: var(--radius); padding: 24px; }
+  .draft-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
+  .draft-top h2 { font-size: 16px; }
+  .draft-top p { font-size: 12px; color: var(--text-3); }
+  .draft-top .time { font-size: 14px; }
+  .out-label { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
+  .out-subject { font-weight: 500; margin-bottom: 16px; overflow-wrap: anywhere; }
+  .out-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.9; background: var(--step2); border-radius: var(--radius-inner); padding: 16px; max-height: 60vh; overflow: auto; }
+  .draft-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .copy-status { min-height: 24px; margin-top: 8px; font-size: 14px; color: var(--lamp); }
+  .privacy { margin-top: 16px; font-size: 12px; color: var(--text-3); }
+
+  /* 読み物 */
+  .read > * { max-width: 760px; }
+  .read h3 { font-size: 16px; margin: 32px 0 8px; }
+  .read h3:first-child { margin-top: 0; }
+  .read p { color: var(--text-2); font-size: 15px; }
+  .example { margin: 32px 0 0; }
+  .example h3 { margin: 0 0 12px; }
+  .example pre { margin: 0; white-space: pre-wrap; font: inherit; font-size: 14px; line-height: 1.9; color: var(--text-2); background: var(--step1); border-radius: var(--radius); padding: 20px 24px; }
+
+  .app-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; background: var(--step2); border-radius: var(--radius); padding: 40px; }
+  .app-cta .h-sec { margin-bottom: 8px; }
+
+  @media (max-width: 899px) {
+    .tool { grid-template-columns: 1fr; }
+    .draft { position: static; }
+    .app-cta { grid-template-columns: 1fr; padding: 32px 24px; }
+  }
+  @media (max-width: 767px) {
+    .tool-head { padding: 40px 0 32px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .tool { padding-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">名刺台帳</a>
+    <nav class="head-links" aria-label="サイト内">
+      <a class="hide-sm" href="#examples">例文</a>
+      <a class="btn btn-primary btn-small" href="https://apps.apple.com/jp/app/id6827000805">App Store で入手</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="tool-head">
+      <h1 class="h-hero">交流会のお礼メール作成</h1>
+      <p class="lead">相手の名前と会った場所を入れると、お礼メールの件名と本文ができます。入力した内容はこのページの中だけで文面にして、どこにも送りません。</p>
+    </section>
+
+    <section class="tool" aria-label="お礼メールを作る">
+      <form id="mail-form" autocomplete="off">
+        <fieldset>
+          <legend>お相手</legend>
+          <div class="row-2">
+            <div class="field">
+              <label for="theirName">お名前</label>
+              <input type="text" id="theirName" name="theirName" placeholder="佐藤">
+            </div>
+            <div class="field">
+              <label for="theirCompany">会社名</label>
+              <input type="text" id="theirCompany" name="theirCompany" placeholder="あおば精機株式会社">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>会ったとき</legend>
+          <div class="field">
+            <label for="event">会った場所・会の名前</label>
+            <input type="text" id="event" name="event" placeholder="渋谷の異業種交流会">
+          </div>
+          <div class="field">
+            <span class="label" id="when-label">いつ</span>
+            <div class="choice" role="radiogroup" aria-labelledby="when-label">
+              <label><input type="radio" name="when" value="today" checked><span>今日</span></label>
+              <label><input type="radio" name="when" value="yesterday"><span>昨日</span></label>
+              <label><input type="radio" name="when" value="before"><span>それより前</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="topic">話したこと</label>
+            <input type="text" id="topic" name="topic" placeholder="物流の自動化">
+            <small>一言でかまいません。空のままでも作れます</small>
+          </div>
+          <div class="field">
+            <label for="next">次にしたいこと</label>
+            <select id="next" name="next">
+              <option value="none">特になし</option>
+              <option value="keep">情報交換を続けたい</option>
+              <option value="greet">改めて挨拶したい</option>
+              <option value="docs">資料を送る</option>
+              <option value="meet">打ち合わせをお願いしたい</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label" id="tone-label">文の調子</span>
+            <div class="choice" role="radiogroup" aria-labelledby="tone-label">
+              <label><input type="radio" name="tone" value="formal" checked><span>ていねい</span></label>
+              <label><input type="radio" name="tone" value="soft"><span>やわらかめ</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>あなた</legend>
+          <div class="row-2">
+            <div class="field">
+              <label for="myName">お名前</label>
+              <input type="text" id="myName" name="myName" placeholder="高橋 美咲">
+            </div>
+            <div class="field">
+              <label for="myCompany">会社名・屋号</label>
+              <input type="text" id="myCompany" name="myCompany" placeholder="無ければ空のままで">
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="remember"> 自分の名前と会社名を、このブラウザに覚えておく</label>
+        </fieldset>
+      </form>
+
+      <div class="draft" aria-live="polite">
+        <div class="draft-top">
+          <h2>できあがり</h2>
+          <p>送る目安 <span class="time">翌日 12:00</span> まで</p>
+        </div>
+        <p class="out-label">件名</p>
+        <p class="out-subject" id="out-subject"></p>
+        <p class="out-label">本文</p>
+        <pre class="out-body" id="out-body"></pre>
+        <div class="draft-actions">
+          <button type="button" class="btn btn-primary btn-small" id="copy-body">本文をコピー</button>
+          <button type="button" class="btn btn-quiet btn-small" id="copy-subject">件名をコピー</button>
+          <a class="btn btn-quiet btn-small" id="open-mail" href="mailto:">メールアプリで開く</a>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+        <p class="privacy">名前などの入力は、このページの外へ送りません。「覚えておく」を選んだときだけ、自分の名前と会社名をこのブラウザに残します。</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="tips">
+    <div class="wrap read">
+      <div class="sec-head">
+        <h2 class="h-sec" id="tips">お礼メールを送るときに</h2>
+      </div>
+      <h3>いつ送るか</h3>
+      <p>会ったその日のうちか、遅くとも翌日の昼までに送ると、相手が話した内容を覚えているうちに届きます。夜遅くに書いたときは、メールアプリの送信予約で翌朝に送る手もあります。</p>
+      <h3>件名</h3>
+      <p>受け取った人が、誰から何のお礼かを一目で分かるようにします。会の名前と自分の名前を入れておくと、ほかのメールに埋もれません。</p>
+      <h3>本文に入れること</h3>
+      <p>どこで会ったか、何を話したかを一言入れると、定型のあいさつだけのメールと区別がつきます。次に会う約束や資料の送付など、次にすることがあれば短く書き添えます。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="examples" aria-labelledby="examples-h">
+    <div class="wrap read">
+      <div class="sec-head">
+        <h2 class="h-sec" id="examples-h">お礼メールの例文</h2>
+        <p class="lead">上の作成欄で作れる文面の例です。会社名や名前は架空のものです。</p>
+      </div>
+
+      <div class="example">
+        <h3>交流会のあと、打ち合わせをお願いする</h3>
+<pre>件名: 【お礼】渋谷の異業種交流会でのご挨拶（そら建設株式会社 渡辺）
+
+北斗物流株式会社
+伊藤様
+
+本日は渋谷の異業種交流会にてご挨拶させていただきました、そら建設株式会社の渡辺です。
+お忙しいところ、お時間をいただきありがとうございました。
+伊藤様から伺った倉庫の自動化のお話が、特に印象に残っております。
+
+よろしければ、近いうちに30分ほどお時間をいただけないでしょうか。ご都合のよい日時をいくつかお知らせいただけますと幸いです。
+
+今後ともどうぞよろしくお願いいたします。</pre>
+      </div>
+
+      <div class="example">
+        <h3>展示会で話した相手に、資料を送る</h3>
+<pre>件名: 【お礼】ものづくり展示会でのご挨拶（株式会社ミナトデザイン 高橋）
+
+あおば精機株式会社
+佐藤様
+
+昨日はものづくり展示会にてご挨拶させていただきました、株式会社ミナトデザインの高橋です。
+お忙しいところ、お時間をいただきありがとうございました。
+佐藤様から伺った新しい測定器のお話が、特に印象に残っております。
+
+お話しした件について、関連する資料をあらためてお送りいたします。
+
+今後ともどうぞよろしくお願いいたします。</pre>
+      </div>
+
+      <div class="example">
+        <h3>勉強会で知り合った人に、やわらかめに送る</h3>
+<pre>件名: デザイン勉強会ではありがとうございました（山本）
+
+小林様
+
+先日はデザイン勉強会でお話しした、山本です。
+楽しい時間をありがとうございました。
+農園のロゴ作りのお話、とても面白く聞かせていただきました。
+
+今後も情報交換させていただけると嬉しいです。
+
+これからもどうぞよろしくお願いします。</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="app">
+    <div class="wrap">
+      <div class="app-cta">
+        <div>
+          <h2 class="h-sec" id="app">次からは、名刺を撮ったときにお礼の予定まで</h2>
+          <p class="lead">名刺台帳は、名刺を撮って読み取り、会った場所と「お礼を送る」予定を一緒に残す iPhone アプリです。決めた時刻に通知が届きます。50枚まで無料です。</p>
+        </div>
+        <a class="btn btn-primary" href="./">名刺台帳を見る</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="関連ページ">
+      <a href="./">名刺台帳</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+    <p>運営: 個人開発者 Sora Nagamatsu</p>
+  </div>
+</footer>
+<script src="mail.js"></script>
+</body>
+</html>
