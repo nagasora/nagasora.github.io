@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;background:#6e120e;color:#3c241a;font:16px/1.8 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+.slip{max-width:680px;margin:0 auto;background:#fcf5e3;border-radius:2px;box-shadow:0 8px 24px rgba(30,6,4,.45)}
+.pad{padding:32px 24px}
+.tear{border:0;border-top:2px dashed #d6be96;margin:0}
+h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700;line-height:1.4;margin:0}
+h1{font-size:34px;color:#bd291f}h2{font-size:22px;margin-bottom:16px}h3{font-size:17px}
+p{margin:8px 0 0}
+.lang{display:block;text-align:right;font-size:14px}
+a{color:#bd291f}
+.cta{display:inline-block;margin-top:24px;background:#bd291f;color:#fcf5e3;text-decoration:none;font-weight:700;padding:14px 32px;border-radius:6px;min-height:48px}
+.note{font-size:14px}
+.photo{position:relative;margin:24px 0 0}
+img{display:block;width:100%;height:auto;border:8px solid #fff;box-shadow:0 2px 8px rgba(60,36,26,.25)}
+.stamp{position:absolute;right:-8px;bottom:-16px;width:72px;height:72px;border:4px solid #bd291f;border-radius:50%;color:#bd291f;background:rgba(252,245,227,.92);font:700 28px/64px "Zen Maru Gothic",sans-serif;text-align:center;transform:rotate(-12deg)}
+ol{list-style:none;margin:0;padding:0}
+ol li{padding:24px 0;border-top:1px solid #d6be96}
+ol li:first-child{border-top:0;padding-top:0}
+dl{margin:0}
+.row{display:flex;gap:16px;border-bottom:1px solid #d6be96;padding:8px 0}
+dt{flex:0 0 7.5em;font-weight:700}dd{margin:0}
+.q{margin-top:24px}
+footer{font-size:14px}
+footer a{display:inline-block;margin-right:16px;min-height:44px;line-height:44px}
+@media (min-width:720px){body{padding:32px 16px}.pad{padding:48px}
+}
+ol li img{margin-bottom:16px}

@@ -1,0 +1,24 @@
+# Sora Nagamatsu
+
+> Apps and games made by a solo developer.
+
+## Malatang Story: Hot Pot Shop (麻辣湯ストーリー)
+
+Pick and weigh toppings, boil and drain them, finish with chili oil, and grow a tiny malatang shop. An iPhone and iPad game. Free with ads.
+具材を選んで量り、茹でて湯切りし、ラー油で仕上げる。下町の小さな麻辣湯のお店を育てる iPhone・iPad のゲームです。無料（広告あり）。
+
+- Toppings: 75
+- Secret recipes: 16
+- Story: 5 chapters
+- Price: Free with ads. No in-app purchases
+- Devices: iPhone and iPad, iOS 15.0 or later
+- Languages: Japanese and English
+- Age rating: 4+
+- Made by: Sora Nagamatsu (solo developer)
+
+- [紹介ページ（日本語）](https://nagasora.github.io/malatang/)
+- [Overview (English)](https://nagasora.github.io/malatang/en.html)
+- [App Store](https://apps.apple.com/app/id6827996616)
+- [Support](https://nagasora.github.io/malatang/support.html)
+
+Last updated: 2026-12-24
