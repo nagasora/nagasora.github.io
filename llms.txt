@@ -22,3 +22,26 @@ Pick and weigh toppings, boil and drain them, finish with chili oil, and grow a 
 - [Support](https://nagasora.github.io/malatang/support.html)
 
 Last updated: 2026-12-24
+
+## Laboster: Monster Egg Lab (ラボスター-モンスター育成ゲーム)
+
+Mix animal DNA with everyday materials, hatch an egg and raise the pixel-art creature that comes out. A pet raising game for iPhone and iPad. Coming soon to the App Store.
+動物のDNAと身近な材料をまぜて卵をつくり、かえったドット絵の子を育てて図鑑を埋める iPhone・iPad の育成ゲーム。配信の準備中です。
+
+- Creatures: 50 adult species and 6 variants
+- Egg rarity: Common, Rare, Legend, Mythic (odds shown before mixing)
+- Expeditions: 12 hours, bringing back materials
+- Crafting: 14 kinds of furniture and 6 toys
+- Mini-games: 5
+- Price: Free with ads and in-app purchases
+- Devices: iPhone and iPad, iOS 15.0 or later
+- Languages: Japanese and English
+- Offline: the main game works offline
+- Age rating: 4+
+- Made by: Sora Nagamatsu (solo developer)
+
+- [紹介ページ（日本語）](https://nagasora.github.io/laboster/)
+- [Overview (English)](https://nagasora.github.io/laboster/en.html)
+- [Support](https://nagasora.github.io/laboster/support.html)
+
+Last updated: 2026-12-26
